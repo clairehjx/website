@@ -172,6 +172,7 @@ page("ccfarm-world.html", "ccfarm: the game",
             <li>Pick who's playing (Claire or Chloe) and land on the shared farm.</li>
             <li>Plant crops. They grow in about 5 minutes, because nobody has time for real farming.</li>
             <li>Collect milk, wool, honey and eggs from the farm Pokémon.</li>
+            <li>Fish in the pond. Cast, wait 10 to 20 seconds, reel it in. If you miss, nothing bad happens. (Golden Fish exist. You will mostly get Small Fish.)</li>
             <li>Turn it all into food and drinks at the work bench. Your partner Pokémon helps with the chores.</li>
             <li>Sell it, then spend it in town: the ramen shop, the tea shop and the furniture workshop.</li>
             <li>Decorate. Then decorate some more.</li>
@@ -332,6 +333,8 @@ page("ccfarm-workflow.html", "How ccfarm works",
 
 # ---------------------------------------------------------------- Updates
 LOG = [
+    ("29 Dec", "Fishing", "you can fish from anywhere on the pond's bank now, and everyone else can see your rod and float. Also, nobody can walk on the water any more. (Yes, we could before.)"),
+    ("29 Dec", "The workshop stopped losing furniture", "if your phone drops off while a piece is being designed, you still get it. If a design fails, Claude has to try again."),
     ("28 Dec", "Me and Chloe, but accurate", "we each get our own body, face, glasses and long hair, and clothes that actually fit. Knees bend now. (They didn't before. Nobody mentioned it.)"),
     ("28 Dec", "A leafier farm", "new trees, bushes and flowers. The trees blossom in spring, turn in autumn and go frosty in winter."),
     ("28 Dec", "The old painted sky is back", "the new turquoise one lasted basically no time at all."),
