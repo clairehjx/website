@@ -332,6 +332,13 @@ page("ccfarm-workflow.html", "How ccfarm works",
 
 # ---------------------------------------------------------------- Updates
 LOG = [
+    ("28 Dec", "Me and Chloe, but accurate", "we each get our own body, face, glasses and long hair, and clothes that actually fit. Knees bend now. (They didn't before. Nobody mentioned it.)"),
+    ("28 Dec", "A leafier farm", "new trees, bushes and flowers. The trees blossom in spring, turn in autumn and go frosty in winter."),
+    ("28 Dec", "The old painted sky is back", "the new turquoise one lasted basically no time at all."),
+    ("28 Dec", "Everything got remodelled", "tiled roofs, framed signs, fuller rooms, better furniture and smoother shopkeepers. Same sizes, so nothing anyone placed has moved."),
+    ("28 Dec", "The workshop knows what a Pokémon is", "ask for a Pichu bed and you used to get a generic mouse. Now it checks for Pokémon first, and those go to a different AI (Kimi K3.1 Pro). Opus 5.6 designs the rest."),
+    ("27 Dec", "New brains", "Idea Studio runs on Opus 5.6 now, and the shopkeepers on Sonnet 5.6."),
+    ("22 Dec", "Creatures and furniture, redesigned", "all 7 creatures and 3 pieces of furniture made so far, redone by Opus 5.6."),
     ("2 Nov", "Idea Studio", "my own app for developing ideas with Claude, for ccfarm or for a whole new game. Yes, plural games."),
     ("14 Oct", "All my design decisions in one document", "kept separate from Papa's calls, so nobody gets confused about who decided what."),
     ("9 Oct", "Phones that drop off the farm", "now rejoin instead of going off on their own, and tell you if Tailscale is off rather than just sulking."),
