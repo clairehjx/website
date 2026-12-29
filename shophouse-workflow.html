@@ -6,7 +6,7 @@
   <!-- Friends-only soft password gate (runs before paint) -->
   <script src="gate.js"></script>
   <title>How Shophouse Row works · Claire</title>
-  <meta name="description" content="A behind-the-scenes look at Shophouse Row — Claire's multiplayer pixel-art game: the hand-drawn pixel engine, the shared cloud database, logins, trading, and the offline/online trick.">
+  <meta name="description" content="A behind-the-scenes look at Shophouse Row — Claire's multiplayer pixel-art game: version 1 (flat) and version 2 (3D), the shared cloud database, logins, trading, and the offline/online trick.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,8 @@
 
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234a90d9'/%3E%3Ccircle cx='11' cy='12' r='4' fill='%23cfe8ff'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="ccfarm.css">
 
   <!-- Page-specific styling for the steps & badges (built on the shared blue tokens) -->
   <style>
@@ -77,6 +79,13 @@
     .play-loop { list-style: none; margin: 8px 0 14px; padding: 0; }
     .play-loop li { position: relative; padding: 5px 0 5px 22px; color: var(--ink-soft); font-weight: 600; }
     .play-loop li::before { content: "→"; position: absolute; left: 0; color: var(--blue-bright); font-weight: 800; }
+
+    /* Version 1 next to version 2 */
+    .vs { width: 100%; border-collapse: collapse; margin-top: 18px; font-weight: 600; color: var(--ink-soft); }
+    .vs th, .vs td { text-align: left; vertical-align: top; padding: 9px 10px; border-top: 2px solid var(--mist); }
+    .vs thead th { border-top: 0; color: var(--blue-deep); font-family: 'Fredoka','Nunito',sans-serif; font-size: 1.05rem; }
+    .vs tbody th { color: var(--ink); width: 22%; }
+    @media (max-width: 560px) { .vs { font-size: 0.86rem; } .vs th, .vs td { padding: 8px 6px; } }
 
     /* The build prompts */
     .prompts-intro { color: var(--ink-soft); font-weight: 600; margin-bottom: 14px; }
@@ -152,14 +161,42 @@
           </div>
         </div>
 
+        <!-- Version 1 and 2 -->
+        <div class="section-head reveal" id="versions">
+          <span class="kicker">June, then December</span>
+          <h2>Version 1 and version 2</h2>
+        </div>
+        <div class="card legend reveal">
+          <p><strong>Version 1</strong> was flat. It worked, and people decorated their shops for real, so I couldn't just throw it away. Then I made <a href="bubbletea.html">Bubble Tea Rush</a> in 3D and this one suddenly looked like cardboard. Hence <strong>version 2</strong>: same street, same shops, same stuff in your bag, but now it's an actual place.</p>
+          <div class="shot-row">
+            <figure class="shot"><img src="img/shophouse/v1-street.jpg" alt="Version 1: a flat street with three shopfronts" loading="lazy"><figcaption>Version 1. Flat, but proud of it.</figcaption></figure>
+            <figure class="shot"><img src="img/shophouse/v2-street.jpg" alt="Version 2: the same three shops as 3D shophouses" loading="lazy"><figcaption>Version 2. Same three shops.</figcaption></figure>
+            <figure class="shot"><img src="img/shophouse/v1-room.jpg" alt="Version 1: the bookshop seen from straight above" loading="lazy"><figcaption>My bookshop, version 1.</figcaption></figure>
+            <figure class="shot"><img src="img/shophouse/v2-room.jpg" alt="Version 2: the bookshop as a small 3D room" loading="lazy"><figcaption>Version 2. The sofa has cushions now.</figcaption></figure>
+          </div>
+          <table class="vs">
+            <thead><tr><th></th><th>Version 1</th><th>Version 2</th></tr></thead>
+            <tbody>
+              <tr><th>The world</th><td>Flat pixels on a Canvas</td><td>Three.js, with real light and shadows</td></tr>
+              <tr><th>People</th><td>Flat drawings</td><td>The same drawings, turned into solid little figures</td></tr>
+              <tr><th>Time of day</th><td>Always daytime</td><td>Day, dusk and night, going by your own clock</td></tr>
+              <tr><th>Walking</th><td>Arrow buttons and keys</td><td>Those, or just tap where you want to go</td></tr>
+              <tr><th>Your shop front</th><td>Sign, awning, window</td><td>Wall and roof colours as well</td></tr>
+              <tr><th>Where it saves</th><td>Supabase</td><td>Neon</td></tr>
+            </tbody>
+          </table>
+          <figure class="shot"><img src="img/shophouse/v2-night.jpg" alt="Version 2 at night, with glowing windows and street lamps" loading="lazy"><figcaption>After 8.30pm it looks like this. You should probably be asleep.</figcaption></figure>
+          <p><strong>What didn't change:</strong> everybody's things. All 15 players, 154 drawings, 60 trades and 112 notes got moved across, and every single row was checked against the old database. Nobody lost a sofa.</p>
+        </div>
+
         <!-- The pieces -->
         <div class="card legend reveal">
           <h3>The four pieces</h3>
           <p>The whole game is really just four things working together.</p>
           <div class="legend-grid">
             <div class="legend-item"><strong>React + Vite</strong><small>The screens, buttons and menus you tap.</small></div>
-            <div class="legend-item"><strong>Canvas pixel art</strong><small>Every sprite drawn by hand in code — no game engine.</small></div>
-            <div class="legend-item"><strong>Supabase</strong><small>A database in the cloud where everyone's stuff lives.</small></div>
+            <div class="legend-item"><strong>Pixel art + Three.js</strong><small>Sprites drawn in code, standing in a 3D world.</small></div>
+            <div class="legend-item"><strong>Neon</strong><small>A database in the cloud where everyone's stuff lives. (It was Supabase in version 1.)</small></div>
             <div class="legend-item"><strong>Vercel functions</strong><small>The safe middle-man that checks every change.</small></div>
           </div>
         </div>
@@ -177,8 +214,8 @@
             <div class="wf-card">
               <h3>It's all just tiny coloured squares</h3>
               <span class="wf-file">src/pixel/engine.js</span>
-              <p class="wf-what">Every character, shop and item is a little <strong>sprite</strong> — basically a list of text rows where each letter stands for a colour. My code reads the letters and paints the squares onto a Canvas, then blows them up 4× so you can actually see them.</p>
-              <div class="badges"><span class="badge">HTML Canvas</span><span class="badge">no game engine</span></div>
+              <p class="wf-what">Every character, shop and item is a little <strong>sprite</strong> — basically a list of text rows where each letter stands for a colour. My code reads the letters and paints the squares. In version 2 it goes one step further: each square becomes a <strong>little block</strong>, thicker in the middle than at the edges, so a flat drawing turns into a solid thing.</p>
+              <div class="badges"><span class="badge">Canvas</span><span class="badge">pixels → blocks</span></div>
               <p class="why"><b>Why:</b> drawing pixels myself, square by square, means I understand <i>exactly</i> how everything looks — and I get to draw all the art too. (Slower to build, but it's mine.)</p>
             </div>
           </div>
@@ -186,11 +223,11 @@
           <div class="wf-step reveal">
             <span class="num">2</span>
             <div class="wf-card">
-              <h3>You walk around a drawn world</h3>
-              <span class="wf-file">src/screens/Street.jsx · components/ShopRoom.jsx</span>
-              <p class="wf-what">The street and each shop are <strong>grids of tiles</strong>. The screen is re-drawn about <strong>60 times a second</strong>, the camera follows your character, and you can "enter" a shop once you've walked close enough to the door.</p>
-              <div class="badges"><span class="badge">60 fps loop</span><span class="badge">top-down tiles</span></div>
-              <p class="why"><b>Why:</b> redrawing everything every frame is how the walking looks smooth — like a tiny Pokémon town.</p>
+              <h3>You walk around a tiny model</h3>
+              <span class="wf-file">src/world/street.js · room.js · post.js</span>
+              <p class="wf-what">The street and the rooms are 3D, and re-drawn up to <strong>60 times a second</strong> while the camera follows you. The style is called <strong>HD-2D</strong>: the pixels stay sharp, but the light, shadows and blur are soft. Things too near or too far go blurry on purpose, which is what makes it look like a model on a table.</p>
+              <div class="badges"><span class="badge">Three.js</span><span class="badge">depth of field</span><span class="badge warm">glowing lamps</span></div>
+              <p class="why"><b>Why:</b> version 1 looked straight down at a flat floor. This looks like somewhere you could actually go. (If the phone can't keep up, it quietly turns the fancy bits down.)</p>
             </div>
           </div>
 
@@ -209,10 +246,10 @@
             <span class="num">4</span>
             <div class="wf-card">
               <h3>Decorate your shophouse</h3>
-              <span class="wf-file">src/components/ShopRoom.jsx · pixel/roomEngine.js · pixel/themes.js</span>
-              <p class="wf-what">The rooms got a big(ish) upgrade. They're proper <strong>tiled rooms</strong> now (basically the inside of a building in Pokémon Gold), and you can <strong>recolour the whole room</strong> with a theme. <strong>Furniture you drag, drop and rotate</strong> — and it's <strong>solid</strong>, so you walk <em>around</em> the couch instead of straight through it. Your own pixel drawings lie flat as <strong>floor tiles</strong>; furniture sits on top. Each placement is now just <strong>{ item, x, y }</strong> — an exact pixel spot, not a clunky grid square.</p>
+              <span class="wf-file">src/screens/Setup.jsx · world/furniture.js · pixel/themes.js</span>
+              <p class="wf-what">Every bit of furniture is a proper <strong>3D model</strong> now, and you can <strong>recolour the whole room</strong> with a theme. <strong>Furniture you drag, drop and rotate</strong> — and it's <strong>solid</strong>, so you walk <em>around</em> the couch instead of straight through it. Your own pixel drawings lie flat as <strong>floor tiles</strong>; furniture sits on top. Each placement is still just <strong>{ item, x, y }</strong>, an exact pixel spot.</p>
               <div class="badges"><span class="badge">drag &amp; rotate</span><span class="badge">solid furniture</span><span class="badge warm">room themes</span></div>
-              <p class="why"><b>The one rule I refused to break:</b> never lose a decoration anyone had already placed. So old grid-square decorations quietly convert to the new pixel positions next time you save — same spot, nothing thrown away. (Still two floors, and the upstairs is still your secret.)</p>
+              <p class="why"><b>The one rule I refused to break:</b> never lose a decoration anyone had already placed. So each 3D model covers exactly the same bit of floor as its old flat drawing, and every room from version 1 opened in version 2 with everything where it was. (Still two floors, and the upstairs is still your secret.)</p>
             </div>
           </div>
 
@@ -223,7 +260,7 @@
               <span class="wf-file">api/login.js</span>
               <p class="wf-what">You log in with your <strong>name + a secret code</strong>. The code is scrambled with a one-way <strong>hash</strong>, so the real code is never stored anywhere — not even I can read it. If it matches, you get a <strong>token</strong> that keeps you logged in.</p>
               <div class="badges"><span class="badge green">hashed codes</span><span class="badge">fixed friend list</span></div>
-              <p class="why"><b>Why:</b> it's only my ~14 friends — no open sign-ups — so nobody random can wander in. Safety first.</p>
+              <p class="why"><b>Why:</b> it's a fixed list of 15 players with no open sign-ups, so nobody random can wander in. Safety first.</p>
             </div>
           </div>
 
@@ -231,10 +268,10 @@
             <span class="num">6</span>
             <div class="wf-card">
               <h3>How everyone shares one street</h3>
-              <span class="wf-file">api/rpc.js · api/_lib.js · supabase/schema.sql</span>
-              <p class="wf-what">Everyone's shops, items and notes live in one <strong>Supabase</strong> database in the cloud. Your game never touches it directly — it <em>asks</em> a Vercel function, which checks you're allowed to do the thing, then makes the change. That way nobody can cheat by editing things they shouldn't.</p>
-              <div class="badges"><span class="badge">Supabase</span><span class="badge">server-checked</span></div>
-              <p class="why"><b>Being honest:</b> it's not <i>live</i> yet — every 60 seconds your game says "I'm still here", and a friend counts as <b>online</b> if they've been seen in the last 5 minutes. Proper real-time updates are on my TODO list.</p>
+              <span class="wf-file">api/rpc.js · api/_lib.js · db/schema.sql</span>
+              <p class="wf-what">Everyone's shops, items and notes live in one <strong>Neon</strong> database in the cloud. Your game never touches it directly — it <em>asks</em> a Vercel function, which checks you're allowed to do the thing, then makes the change. That way nobody can cheat by editing things they shouldn't.</p>
+              <div class="badges"><span class="badge">Neon</span><span class="badge">server-checked</span></div>
+              <p class="why"><b>Being honest:</b> it's not <i>live</i> yet — every 60 seconds your game says "I'm still here", and a friend counts as <b>online</b> if they've been seen in the last 5 minutes. The street looks again every 30 seconds. Proper real-time updates are STILL on my TODO list.</p>
             </div>
           </div>
 
@@ -245,7 +282,7 @@
               <span class="wf-file">src/screens/Inbox.jsx · Trades.jsx</span>
               <p class="wf-what">Three little database tables run all the social bits: <strong>messages</strong> (sticky notes, kept short), <strong>trades</strong> (you offer an item, your friend accepts, and both items swap at the <em>same moment</em>), and <strong>gifts</strong> (one-way — it even posts a note saying who it's from).</p>
               <div class="badges"><span class="badge">trade = atomic swap</span><span class="badge warm">gifts</span></div>
-              <p class="why"><b>Why:</b> swapping both items together means a trade can't go halfway and lose someone's stuff.</p>
+              <p class="why"><b>Why:</b> swapping both items together means a trade can't go halfway and lose someone's stuff. Version 2 does the whole swap <em>inside</em> the database, so even two people tapping Accept at once can't break it.</p>
             </div>
           </div>
 
@@ -254,9 +291,9 @@
             <div class="wf-card">
               <h3>One game, two brains</h3>
               <span class="wf-file">src/data/api.js</span>
-              <p class="wf-what">My favourite trick: the whole game can run two ways behind a single switch. On my laptop it stores everything in the browser (no internet needed), and online it uses Supabase — and the screens never know the difference.</p>
+              <p class="wf-what">My favourite trick: the whole game can run two ways behind a single switch. On my laptop it stores everything in the browser (no internet needed), and online it uses the shared database — and the screens never know the difference.</p>
               <div class="badges"><span class="badge">offline-first</span><span class="badge">one clean seam</span></div>
-              <p class="why"><b>Why:</b> I can build and test the whole thing on a train with no wifi, then flip one switch to go live. Breaking the problem into "the game" and "where it saves" made everything simpler.</p>
+              <p class="why"><b>Why:</b> I can build and test the whole thing on a train with no wifi, then flip one switch to go live. Breaking the problem into "the game" and "where it saves" made everything simpler. It's also why moving to a different database for version 2 hardly touched the screens.</p>
             </div>
           </div>
 
@@ -275,7 +312,7 @@
           <h2>What I told the AI to make</h2>
         </div>
         <div class="card reveal">
-          <p class="prompts-intro">I didn't just say "make me a game". I wrote a proper plan first, then handed it to my AI piece by piece. These were the key instructions:</p>
+          <p class="prompts-intro">I didn't just say "make me a game". I wrote a proper plan first, then handed it to my AI piece by piece. These were the key instructions for version 1:</p>
           <div class="prompts">
             <blockquote class="prompt">Build a cozy pixel-art game where everyone owns a shophouse on one shared street — decorate your shop, visit friends, trade items, and leave notes. No winning, just vibes.</blockquote>
             <blockquote class="prompt">Use React, Supabase and Vercel — and draw the pixel art on a Canvas myself. No game engine.</blockquote>
@@ -284,6 +321,11 @@
             <blockquote class="prompt">Let players trade: I offer one of my items for one of yours; you accept or decline; if you accept, the two items swap automatically.</blockquote>
             <blockquote class="prompt">Make an avatar creator from preset pixel parts — skin, hair, outfit, accessory — and draw all the sprites in a soft, pastel pixel-art style.</blockquote>
             <blockquote class="prompt">Make it installable on a phone like a real app, and still playable offline.</blockquote>
+          </div>
+          <p class="prompts-intro" style="margin-top:18px">And version 2, which was a bit less of an essay:</p>
+          <div class="prompts">
+            <blockquote class="prompt">Learn from Bubble Tea Rush and move the app to Three.js, with a similar look and feel. Move away from Supabase and use Neon instead.</blockquote>
+            <blockquote class="prompt">Sprites look a bit flat. Can you make it more 3D?</blockquote>
           </div>
         </div>
 
@@ -315,7 +357,7 @@
             <figure class="sh-char"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img"><rect x="12" y="24" width="3" height="5" fill="#f6c79b"/><rect x="17" y="24" width="3" height="5" fill="#f6c79b"/><rect x="11" y="29" width="4" height="2" fill="#5a3a22"/><rect x="17" y="29" width="4" height="2" fill="#5a3a22"/><rect x="8" y="16" width="3" height="7" fill="#f6c79b"/><rect x="21" y="16" width="3" height="7" fill="#f6c79b"/><rect x="8" y="22" width="3" height="1" fill="#cfa782"/><rect x="21" y="22" width="3" height="1" fill="#cfa782"/><rect x="11" y="15" width="10" height="10" fill="#4a90d9"/><rect x="11" y="23" width="10" height="2" fill="#3d76b2"/><rect x="9" y="15" width="2" height="3" fill="#4a90d9"/><rect x="21" y="15" width="2" height="3" fill="#4a90d9"/><rect x="12" y="14" width="2" height="2" fill="#3d76b2"/><rect x="18" y="14" width="2" height="2" fill="#3d76b2"/><rect x="12" y="3" width="8" height="2" fill="#f6c79b"/><rect x="11" y="5" width="10" height="9" fill="#f6c79b"/><rect x="11" y="13" width="10" height="1" fill="#cfa782"/><rect x="10" y="9" width="1" height="2" fill="#f6c79b"/><rect x="21" y="9" width="1" height="2" fill="#f6c79b"/><rect x="13" y="9" width="1" height="2" fill="#3a2a20"/><rect x="18" y="9" width="1" height="2" fill="#3a2a20"/><rect x="12" y="11" width="1" height="1" fill="#f4a9c7"/><rect x="19" y="11" width="1" height="1" fill="#f4a9c7"/><rect x="15" y="12" width="2" height="1" fill="#cfa782"/><rect x="11" y="2" width="10" height="4" fill="#c7b6e8"/><rect x="10" y="4" width="2" height="4" fill="#c7b6e8"/><rect x="20" y="4" width="2" height="4" fill="#c7b6e8"/><rect x="12" y="5" width="2" height="1" fill="#8f83a7"/><rect x="17" y="5" width="2" height="1" fill="#8f83a7"/><rect x="8" y="6" width="3" height="2" fill="#c7b6e8"/><rect x="8" y="7" width="2" height="8" fill="#c7b6e8"/><rect x="21" y="6" width="3" height="2" fill="#c7b6e8"/><rect x="22" y="7" width="2" height="8" fill="#c7b6e8"/></svg><figcaption>Y</figcaption></figure>
           <!--CHARS:END-->
           </div>
-          <p class="sh-char-note">Friends who've logged in and started playing — drawn the same way the game draws them.</p>
+          <p class="sh-char-note">Friends who've logged in and started playing — drawn the way version 1 drew them. Flat.</p>
         </aside>
 
         </div><!-- /sh-grid -->
