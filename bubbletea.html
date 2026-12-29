@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Friends-only soft password gate (runs before paint) -->
+  <script src="gate.js"></script>
+  <title>Bubble Tea Rush · Claire</title>
+  <meta name="description" content="Bubble Tea Rush: a pixel-art bubble tea shop game in a mall full of Pokémon trainers, designed by Claire.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ccfarm.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234a90d9'/%3E%3Ccircle cx='11' cy='12' r='4' fill='%23cfe8ff'/%3E%3C/svg%3E">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html#top"><span class="dot"></span>Claire</a>
+      <div class="nav-links"><a href="index.html#apps">← Back to my site</a></div>
+    </div>
+  </nav>
+
+  <header class="hero wf-hero" id="top">
+    <span class="blob b1"></span>
+    <span class="blob b3"></span>
+    <div class="wrap">
+      <span class="eyebrow">Pokémon, but they're thirsty</span>
+      <h1>Bubble Tea Rush</h1>
+      <p class="tagline">A game about running a bubble tea stall in a mall full of Pokémon trainers, who get less and less helpful about what they actually want.</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="card wf-note reveal" style="margin-top:0;margin-bottom:28px;">
+          <h3>Who did what</h3>
+          <p><strong>Me:</strong> the design.</p>
+          <p><strong>Claude Code (Opus 5.6):</strong> typing the code, perpetually cheerfully.</p>
+        </div>
+
+        <div class="section-head reveal">
+          <span class="kicker">Step by step</span>
+          <h2>How a day at the stall goes</h2>
+        </div>
+
+        <div class="wf-steps">
+          <div class="wf-step reveal"><span class="num">1</span><div class="wf-card">
+            <h3>Somebody orders</h3>
+            <span class="wf-file">milk · sugar · ice · toppers · cup</span>
+            <p class="wf-what">Every drink has <strong>five controls</strong>. On day 1 everybody spells out the whole order. It does not last. Later on they leave things out, or say they want &ldquo;something that bursts in your mouth&rdquo; and leave you to it.</p>
+            <figure class="shot"><img src="img/bubbletea/order.jpg" alt="Mina and Eevee ordering a small dairy milk tea at the stall" loading="lazy"><figcaption>Mina and Eevee, being helpful. Enjoy it while it lasts.</figcaption></figure>
+          </div></div>
+          <div class="wf-step reveal"><span class="num">2</span><div class="wf-card">
+            <h3>You work out the rest</h3>
+            <span class="wf-file">the Notebook</span>
+            <p class="wf-what">The Pokémon is the clue. Its <strong>type</strong> decides the milk, ice and topper, its <strong>nature</strong> decides the sugar, and its <strong>size</strong> decides the cup (large ones want boba as well, obviously). Each time you get a taste right, the Notebook remembers it for you.</p>
+            <figure class="shot"><img src="img/bubbletea/notes.jpg" alt="The Notebook, listing which milk, ice and topper each Pokémon type likes" loading="lazy"><figcaption>The question marks are the ones you find out the hard way.</figcaption></figure>
+          </div></div>
+          <div class="wf-step reveal"><span class="num">3</span><div class="wf-card">
+            <h3>They pay. Maybe they tip.</h3>
+            <span class="wf-file">happy = at least 4 out of 5 right</span>
+            <p class="wf-what">Customers always pay the full price, even for a terrible drink. Happy ones tip too, and more if you were fast. Unhappy ones drag your rating down, so fewer people turn up tomorrow.</p>
+            
+          </div></div>
+          <div class="wf-step reveal"><span class="num">4</span><div class="wf-card">
+            <h3>You go shopping</h3>
+            <span class="wf-file">between days</span>
+            <p class="wf-what">Buy more milk, toppers and cups before you open again. Run out and people settle for something cheaper, or just leave. Posters unlock on day 3, and after that a stamp card, happy hour and Buddy Day.</p>
+            <figure class="shot"><img src="img/bubbletea/prep.jpg" alt="The shopping screen after day 1, next to a small 3D model of the mall" loading="lazy"><figcaption>The mall is a little model you can spin round. Useful? No.</figcaption></figure>
+          </div></div>
+          <div class="wf-step reveal"><span class="num">5</span><div class="wf-card">
+            <h3>Then you do it against other people</h3>
+            <span class="wf-file">up to 8 players · 7 days</span>
+            <p class="wf-what">Everybody gets a stall in the <strong>same mall</strong>, and good ratings and posters pull customers away from everyone else. A perfect drink earns 5 hearts, plus up to 5 more for speed. Most <strong>hearts</strong> after 7 days wins.</p>
+            <figure class="shot"><img src="img/bubbletea/match.jpg" alt="A two-player match, showing place, hearts and customers in line" loading="lazy"><figcaption>A match with two players. First place, with zero hearts. It had only just started.</figcaption></figure>
+          </div></div>
+        </div>
+
+        <div class="card legend reveal" style="margin-top:34px;">
+          <h3>Under the hood</h3>
+          <div class="legend-grid">
+            <div class="legend-item"><strong>Three.js</strong><small>Draws the 3D mall, the warm lights and the blur that makes it look tiny.</small></div>
+            <div class="legend-item"><strong>Plain JavaScript</strong><small>No framework and no build step. The rules are kept apart from the drawing.</small></div>
+            <div class="legend-item"><strong>A small Node server</strong><small>Runs each match, so nobody&rsquo;s browser gets to make up its own score.</small></div>
+            <div class="legend-item"><strong>27 Pokémon</strong><small>Nine types, five natures, three sizes. Each one has a usual.</small></div>
+          </div>
+        </div>
+
+        <div class="card wf-note reveal">
+          <h3>Can I play it?</h3>
+          <p>Not from here. It runs on our home network and the code is private. Sorry.</p>
+        </div>
+
+        <div class="card wf-note reveal">
+          <h3>Credits</h3>
+          <p>The Pokémon sprites are from <a href="https://github.com/PMDCollab/SpriteCollab" target="_blank" rel="noopener">PMD SpriteCollab</a>. The ones in these pictures are original Pokémon Mystery Dungeon art by CHUNSOFT, and Leafeon is by CHUNSOFT and baronessfaron. This is an unofficial fan project: Pokémon belongs to Nintendo, Creatures and GAME FREAK.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Made by <strong>Claire</strong> — too much blue watercolour and one perpetually cheerful AI.</p>
+      <p><a href="https://github.com/clairehjx" target="_blank" rel="noopener">github.com/clairehjx</a></p>
+      <p class="small">© <span id="year"></span> Claire · still building, still learning.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
