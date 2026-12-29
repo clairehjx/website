@@ -25,3 +25,13 @@ if ('IntersectionObserver' in window) {
   // If the browser is very old, just show everything.
   revealItems.forEach((el) => el.classList.add('show'));
 }
+
+// 3) Links to code that isn't public yet stay hidden until GitHub says the repo is public.
+const codeLinks = document.querySelectorAll('[data-repo]');
+if (codeLinks.length) {
+  fetch('https://api.github.com/repos/' + codeLinks[0].dataset.repo).then((r) => {
+    if (!r.ok) return;
+    codeLinks.forEach((el) => { el.hidden = false; });
+    document.querySelectorAll('[data-private]').forEach((el) => { el.hidden = true; });
+  }).catch(() => {});
+}

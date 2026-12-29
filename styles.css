@@ -169,6 +169,7 @@ a { color: var(--blue); text-decoration: none; }
   color: var(--blue-deep);
   box-shadow: var(--shadow-sm);
 }
+.btn[hidden] { display: none; }
 .btn-ghost:hover { transform: translateY(-2px); background: var(--mist); }
 
 /* floating watercolour blobs in the hero */
