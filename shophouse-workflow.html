@@ -6,7 +6,7 @@
   <!-- Friends-only soft password gate (runs before paint) -->
   <script src="gate.js"></script>
   <title>How Shophouse Row works · Claire</title>
-  <meta name="description" content="A behind-the-scenes look at Shophouse Row — Claire's multiplayer pixel-art game: version 1 (flat) and version 2 (3D), the shared cloud database, logins, trading, and the offline/online trick.">
+  <meta name="description" content="A behind-the-scenes look at Shophouse Row — Claire's multiplayer pixel-art game: version 1 (flat) and version 2 (3D), the parcels and street project, the shared cloud database, logins, trading, and the offline/online trick.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,8 +152,8 @@
             <li>See which friends are around — their avatars stand outside their shops.</li>
             <li>Pop into your own shophouse to redecorate and restock.</li>
             <li>Wander over to a friend's shop and browse their stuff.</li>
-            <li>Trade an item, leave a short note, or drop off a gift.</li>
-            <li>Come back later to see what's changed.</li>
+            <li>Trade an item, leave a short note, stamp their visitor book, or drop off a gift.</li>
+            <li>Come back tomorrow, because there's a parcel at your door. (<a href="#comeback">More on that below.</a>)</li>
           </ul>
           <p>Everyone runs a different kind of shop, so the street feels like a proper little town:</p>
           <div class="chips">
@@ -187,6 +187,32 @@
           </table>
           <figure class="shot"><img src="img/shophouse/v2-night.jpg" alt="Version 2 at night, with glowing windows and street lamps" loading="lazy"><figcaption>After 8.30pm it looks like this. You should probably be asleep.</figcaption></figure>
           <p><strong>What didn't change:</strong> everybody's things. All 15 players, 154 drawings, 60 trades and 112 notes got moved across, and every single row was checked against the old database. Nobody lost a sofa.</p>
+        </div>
+
+        <!-- Reasons to come back -->
+        <div class="section-head reveal" id="comeback">
+          <span class="kicker">Newest bit</span>
+          <h2>Reasons to come back</h2>
+        </div>
+        <div class="card legend reveal">
+          <p>Small problem: by July, everybody had stopped playing. Rude, but fair. You decorated your shop, you put down the sofa, and then there was nothing left to get. So I sent an AI off to work out <em>why</em> it got boring, and then we built the fixes.</p>
+          <div class="shot-row">
+            <figure class="shot"><img src="img/shophouse/lanterns.jpg" alt="The street at dusk with paper lanterns strung along the shops and flower beds by the kerb" loading="lazy"><figcaption>What the street looks like once we've all chipped in.</figcaption></figure>
+            <figure class="shot"><img src="img/shophouse/fountain.jpg" alt="A stone fountain at the end of the street, with a lion that has a fish tail" loading="lazy"><figcaption>The fountain. Any resemblance to a certain national icon is on purpose.</figcaption></figure>
+          </div>
+          <table class="vs">
+            <thead><tr><th></th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><th>Parcels</th><td>One turns up at your door every day. Up to three wait for you, so you can have a LIFE.</td></tr>
+              <tr><th>Tasters</th><td>One free surprise a day from a friend's shelf. They keep theirs. (It's not stealing.)</td></tr>
+              <tr><th>The album</th><td>Fills up with everything you've ever held, even if you gave it away.</td></tr>
+              <tr><th>Visitor book</th><td>Shows who dropped by, with a stamp if they left one. Only you can see yours.</td></tr>
+              <tr><th>News</th><td>Writes itself. Repaint your shop and the whole street hears about it.</td></tr>
+              <tr><th>Street project</th><td>Everyone gives things from their bag, and the street gets lanterns, then flower beds, then a fountain. For good.</td></tr>
+            </tbody>
+          </table>
+          <figure class="shot"><img src="img/shophouse/furniture.jpg" alt="An upstairs room with a piano, a fireplace, an aquarium, a birdcage and other new furniture" loading="lazy"><figcaption>Some of the 16 new bits of furniture. Yes, the fish tank has a fish.</figcaption></figure>
+          <p><strong>What I left out on purpose:</strong> streaks, countdowns, and anything that says "you missed a day!!". Loads of games do that and it's basically homework. If you vanish for a month, you come back to three parcels and nobody tells you off.</p>
         </div>
 
         <!-- The pieces -->
@@ -236,7 +262,7 @@
             <div class="wf-card">
               <h3>You draw your own things</h3>
               <span class="wf-file">src/components/PixelEditor.jsx</span>
-              <p class="wf-what">There's a little <strong>pixel editor</strong> — now a <strong>Floor Tile Designer</strong>: start from a pattern (wood, checker, brick, water…) or just paint your own, name it, and it becomes a <strong>floor tile you can walk on</strong>. It's saved as a sprite (the same list-of-rows format as everything else) in a shared <strong>creations</strong> table, so when you trade or gift one, your friend gets the <em>exact</em> tile you drew.</p>
+              <p class="wf-what">There's a little <strong>pixel editor</strong> — now a <strong>Floor Tile Designer</strong>: start from a pattern (wood, checker, brick, water…) or just paint your own, name it, and it becomes a <strong>floor tile you can walk on</strong>, or something to show off in your shop window. It's saved as a sprite (the same list-of-rows format as everything else) in a shared <strong>creations</strong> table, so when you trade or gift one, your friend gets the <em>exact</em> tile you drew.</p>
               <div class="badges"><span class="badge">player-made art</span><span class="badge">shared registry</span></div>
               <p class="why"><b>Why:</b> the stuff people make themselves is the best part, so it had to be sharable — and now you can floor your whole shop with it.</p>
             </div>
@@ -249,7 +275,7 @@
               <span class="wf-file">src/screens/Setup.jsx · world/furniture.js · pixel/themes.js</span>
               <p class="wf-what">Every bit of furniture is a proper <strong>3D model</strong> now, and you can <strong>recolour the whole room</strong> with a theme. <strong>Furniture you drag, drop and rotate</strong> — and it's <strong>solid</strong>, so you walk <em>around</em> the couch instead of straight through it. Your own pixel drawings lie flat as <strong>floor tiles</strong>; furniture sits on top. Each placement is still just <strong>{ item, x, y }</strong>, an exact pixel spot.</p>
               <div class="badges"><span class="badge">drag &amp; rotate</span><span class="badge">solid furniture</span><span class="badge warm">room themes</span></div>
-              <p class="why"><b>The one rule I refused to break:</b> never lose a decoration anyone had already placed. So each 3D model covers exactly the same bit of floor as its old flat drawing, and every room from version 1 opened in version 2 with everything where it was. (Still two floors, and the upstairs is still your secret.)</p>
+              <p class="why"><b>The one rule I refused to break:</b> never lose a decoration anyone had already placed. So each 3D model covers exactly the same bit of floor as its old flat drawing, and every room from version 1 opened in version 2 with everything where it was. (Still two floors. The upstairs is still your secret, unless you flip the switch that lets friends up.)</p>
             </div>
           </div>
 
@@ -297,6 +323,17 @@
             </div>
           </div>
 
+          <div class="wf-step reveal">
+            <span class="num">9</span>
+            <div class="wf-card">
+              <h3>A parcel every day (and no cheating)</h3>
+              <span class="wf-file">src/data/daily.js · db/schema.sql</span>
+              <p class="wf-what">When you turn up, the server works out how many <strong>days</strong> it's been, drops off that many parcels, and stops at <strong>three</strong>. Then it picks what's inside, choosing things you haven't found yet while there are any left. The day changes at <strong>midnight in Singapore</strong>, whatever your phone says.</p>
+              <div class="badges"><span class="badge">server's clock</span><span class="badge">3 max</span><span class="badge warm">new things first</span></div>
+              <p class="why"><b>Why:</b> if it trusted your phone's clock, you could just set the date to next Tuesday. (I know at least one person who would.)</p>
+            </div>
+          </div>
+
         </div>
 
         <!-- Closing notes -->
@@ -326,6 +363,11 @@
           <div class="prompts">
             <blockquote class="prompt">Learn from Bubble Tea Rush and move the app to Three.js, with a similar look and feel. Move away from Supabase and use Neon instead.</blockquote>
             <blockquote class="prompt">Sprites look a bit flat. Can you make it more 3D?</blockquote>
+          </div>
+          <p class="prompts-intro" style="margin-top:18px">And for the newest bit, one AI did the research, and then three more made the models. My contribution at that point:</p>
+          <div class="prompts">
+            <blockquote class="prompt">I want an agent to research how to make the game look nicer and more replayable. But let's work on the prompt first.</blockquote>
+            <blockquote class="prompt">Do it all.</blockquote>
           </div>
         </div>
 
